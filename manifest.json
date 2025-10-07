@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Notion Widget Hider",
+  "version": "1.0",
+  "description": "Hide the Notion popup assistant widget",
+  "content_scripts": [
+    {
+      "matches": ["https://*.notion.so/*"],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "permissions": ["activeTab"]
+}

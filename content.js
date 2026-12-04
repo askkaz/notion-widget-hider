@@ -1,43 +1,27 @@
-function hideNotionWidget() {
-  const notionWidgets = document.querySelectorAll('.notion-assistant-corner-origin-container');
-  notionWidgets.forEach(widget => {
-    widget.style.display = 'none !important';
-  });
+const SELECTOR = '.notion-assistant-corner-origin-container, .notion-ai-button';
+
+function hide(el) {
+  el.style.setProperty('display', 'none', 'important');
 }
 
-function observeForNotionWidget() {
-  const observer = new MutationObserver((mutations) => {
-    mutations.forEach((mutation) => {
-      if (mutation.type === 'childList') {
-        mutation.addedNodes.forEach((node) => {
-          if (node.nodeType === 1) {
-            if (node.classList && node.classList.contains('notion-assistant-corner-origin-container')) {
-              node.style.display = 'none !important';
-            }
-            const widgets = node.querySelectorAll && node.querySelectorAll('.notion-assistant-corner-origin-container');
-            if (widgets) {
-              widgets.forEach(widget => {
-                widget.style.display = 'none !important';
-              });
-            }
-          }
-        });
-      }
-    });
-  });
+function hideAll(root = document) {
+  if (root.matches && root.matches(SELECTOR)) hide(root);
+  if (root.querySelectorAll) root.querySelectorAll(SELECTOR).forEach(hide);
+}
 
-  observer.observe(document.body, {
-    childList: true,
-    subtree: true
-  });
+function start() {
+  hideAll();
+  new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      m.addedNodes.forEach((node) => {
+        if (node.nodeType === 1) hideAll(node);
+      });
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => {
-    hideNotionWidget();
-    observeForNotionWidget();
-  });
+  document.addEventListener('DOMContentLoaded', start);
 } else {
-  hideNotionWidget();
-  observeForNotionWidget();
+  start();
 }

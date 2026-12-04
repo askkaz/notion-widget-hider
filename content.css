@@ -1,4 +1,5 @@
-.notion-assistant-corner-origin-container {
+.notion-assistant-corner-origin-container,
+.notion-ai-button {
   display: none !important;
   visibility: hidden !important;
   opacity: 0 !important;
